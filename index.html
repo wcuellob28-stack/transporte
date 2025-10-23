@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculo de Tarifas de Transporte</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #000000;
+        }
+        .resultado {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            color: white;
+            font-size: 18px;
+        }
+        .bus {
+            background-color: #5bc05e; 
+        }
+        .metro {
+            background-color: #54b1fd; 
+        }
+        .taxi {
+            background-color: #fdee1d; 
+            color: #333;
+        }
+        .intermunicipal {
+            background-color: #a645f7; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculo de Tarifas de Transporte</h1>
+
+    <script>
+      
+        let nombre = prompt("Ingrese su nombre:");
+        let tipoTransporte = parseInt(prompt("Seleccione el tipo de transporte:\n1 → Bus Urbano\n2 → Metro\n3 → Taxi\n4 → Intermunicipal"));
+        let condicion = parseInt(prompt("Seleccione su condición especial:\n1 → Estudiante\n2 → Adulto mayor\n3 → Ninguna"));
+
+       
+        let valorBase = 0;
+        let transporteNombre = "";
+        let claseColor = "";
+
+        switch (tipoTransporte) {
+            case 1:
+                valorBase = 2500;
+                transporteNombre = "Bus Urbano";
+                claseColor = "bus";
+                break;
+            case 2:
+                valorBase = 2800;
+                transporteNombre = "Metro";
+                claseColor = "metro";
+                break;
+            case 3:
+                valorBase = 5000;
+                transporteNombre = "Taxi";
+                claseColor = "taxi";
+                break;
+            case 4:
+                valorBase = 10000;
+                transporteNombre = "Intermunicipal";
+                claseColor = "intermunicipal";
+                break;
+            default:
+                alert("Tipo de transporte no válido. Recargue la página e intente nuevamente.");
+                
+        }
+
+      
+        let descuento = 0;
+        let tipoDescuento = "";
+
+        if (condicion === 1) {
+            descuento = 0.20;
+            tipoDescuento = "Estudiante (20%)";
+        } else if (condicion === 2) {
+            descuento = 0.30;
+            tipoDescuento = "Adulto Mayor (30%)";
+        } else {
+            descuento = 0;
+            tipoDescuento = "Ninguna";
+        }
+
+       
+        let valorFinal = valorBase - (valorBase * descuento);
+
+      
+        document.write(`
+    <div class="resultado ${claseColor}">
+        <h2>Resumen del Pasaje</h2>
+        <p><strong>Nombre:</strong> ${nombre}</p>
+        <p><strong>Transporte:</strong> ${transporteNombre}</p>
+        <p><strong>Descuento:</strong> ${tipoDescuento}</p>
+        <p><strong>Valor a pagar:</strong> $${valorFinal}</p>
+    </div>
+`);
+    </script>
+</body>
+</html>
